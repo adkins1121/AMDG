@@ -37,6 +37,9 @@ is shown only once.
 
 It's the segment in your Plane URL: `https://app.plane.so/<workspace-slug>/...`
 
+For this workspace the slug is **`atlas-medical-data-group`**
+(`https://app.plane.so/atlas-medical-data-group/`).
+
 ### 3. Set the environment variables
 
 These two variables must be present in the environment where Claude Code runs.
@@ -55,6 +58,17 @@ your environment's configured environment variables / secrets.
 
 Because `.mcp.json` is a project-scoped config, Claude Code will prompt you to
 approve the `plane` server the first time you use it. Approve it once.
+
+## ⚠️ Network access note (Claude Code on the web)
+
+The **remote** "Claude Code on the web" environment enforces an egress policy
+that currently **blocks `mcp.plane.so`** (CONNECT returns 403). As a result the
+`plane` MCP server will **not** connect from web sessions until `mcp.plane.so`
+is added to the environment's allowed hosts.
+
+- **Local Claude Code:** works as soon as the two env vars above are set.
+- **Web sessions:** allow `mcp.plane.so` in your environment's network policy
+  first. See <https://code.claude.com/docs/en/claude-code-on-the-web>.
 
 ## Verify
 
